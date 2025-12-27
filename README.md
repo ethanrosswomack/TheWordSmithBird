@@ -35,6 +35,34 @@ To edit the link navigation, update the hub pages above (they contain the tables
 
 If a page shows broken images, check that the referenced filenames exist in `_resources/`.
 
+## Audio (do not store binaries here)
+
+Golden rule: **this repo references audio, it never stores audio**.
+
+- ✅ Keep here: `.html`, `.md`, `.csv`, scripts, notebooks
+- ❌ Do not put here: `.mp3`, `.wav`, `.m4a`, etc.
+
+Instead:
+- Put audio in an external bucket (Cloudflare R2 / S3-compatible) and serve it via HTTPS (CDN/custom domain).
+- Use `_resources/MEDIA.csv` as the **source of truth** for audio URLs/keys.
+
+Recommended R2-style layout (example):
+
+`audio/HAWK-ARS-01/will_you_listen.mp3`
+
+`audio/HAWK-ARS-02/swordfish.mp3`
+
+### Embed audio in a lyric page
+
+Use an absolute URL so the HTML stays portable:
+
+```html
+<audio controls preload="none">
+  <source src="https://assets.omniversalmedia.shop/audio/HAWK-ARS-02/swordfish.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio>
+```
+
 ## “Finish Filling It Out” Checklist
 
 - Add missing exports:
@@ -53,3 +81,7 @@ It reports:
 - Broken local `href=` / `src=` links in HTML (excluding `http(s)://`)
 - Missing referenced images/audio
 - What media files exist in the repo
+
+To validate external audio links in `_resources/MEDIA.csv`:
+
+- `python3 scripts/audit_assets.py --check-media`

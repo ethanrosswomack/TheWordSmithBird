@@ -4,6 +4,10 @@ from __future__ import annotations
 
 import os
 import sys
+import argparse
+import csv
+import urllib.error
+import urllib.request
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from html.parser import HTMLParser
@@ -55,6 +59,19 @@ def iter_html_files(root: Path) -> Iterable[Path]:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Audit local HTML refs + optional external media URLs.")
+    parser.add_argument(
+        "--check-media",
+        action="store_true",
+        help="Validate URLs in _resources/MEDIA.csv (tracks/audio only).",
+    )
+    parser.add_argument(
+        "--media-csv",
+        default="_resources/MEDIA.csv",
+        help="Path to MEDIA.csv relative to repo root.",
+    )
+    args = parser.parse_args()
+
     repo_root = Path(__file__).resolve().parents[1]
 
     html_files = list(iter_html_files(repo_root))
@@ -122,6 +139,72 @@ def main() -> int:
             if p.is_file() and p.suffix.lower() in extensions:
                 existing_media[category].append(str(p.relative_to(repo_root)))
 
+    media_rows_total = 0
+    media_audio_rows = 0
+    media_audio_ok = 0
+    media_audio_missing = 0
+    media_audio_errors = 0
+    media_audio_examples: list[str] = []
+
+    def check_url_exists(url: str) -> tuple[bool, str]:
+        request = urllib.request.Request(url, method="HEAD")
+        request.add_header("User-Agent", "TheWordSmithBird-audit/1.0")
+        try:
+            with urllib.request.urlopen(request, timeout=20) as resp:
+                return 200 <= resp.status < 400, f"HTTP {resp.status}"
+        except urllib.error.HTTPError as e:
+            if e.code == 405:
+                range_request = urllib.request.Request(url, method="GET")
+                range_request.add_header("Range", "bytes=0-0")
+                range_request.add_header("User-Agent", "TheWordSmithBird-audit/1.0")
+                try:
+                    with urllib.request.urlopen(range_request, timeout=20) as resp:
+                        return 200 <= resp.status < 400, f"GET+Range HTTP {resp.status}"
+                except Exception as inner:
+                    return False, f"GET+Range failed: {inner}"
+            if e.code == 404:
+                return False, "HTTP 404"
+            return False, f"HTTP {e.code}"
+        except Exception as e:
+            return False, str(e)
+
+    if args.check_media:
+        media_path = repo_root / args.media_csv
+        if not media_path.exists():
+            print(f"\nMEDIA.csv not found: {args.media_csv}")
+        else:
+            try:
+                raw = media_path.read_text(encoding="utf-8", errors="ignore").splitlines()
+            except Exception as e:
+                print(f"\nFailed to read MEDIA.csv: {e}")
+                raw = []
+
+            data_lines = [ln for ln in raw if ln.strip() and not ln.lstrip().startswith("#")]
+            if data_lines:
+                reader = csv.DictReader(data_lines)
+                for row in reader:
+                    media_rows_total += 1
+                    url = (row.get("url") or "").strip()
+                    row_type = (row.get("type") or "").strip().lower()
+                    if not url:
+                        continue
+
+                    is_audio = Path(url.split("?", 1)[0]).suffix.lower() in exts["audio"]
+                    if row_type == "track" or is_audio:
+                        media_audio_rows += 1
+                        ok, reason = check_url_exists(url)
+                        if ok:
+                            media_audio_ok += 1
+                        else:
+                            if reason == "HTTP 404":
+                                media_audio_missing += 1
+                            else:
+                                media_audio_errors += 1
+                            if len(media_audio_examples) < 15:
+                                sku = (row.get("sku") or "").strip()
+                                title = (row.get("title") or "").strip()
+                                media_audio_examples.append(f"{sku} {title} -> {url} ({reason})")
+
     print(f"repo_root: {repo_root}")
     print(f"html_files: {counters['html_files']}")
     print(f"local_refs_total: {counters['local_refs_total']}")
@@ -150,6 +233,21 @@ def main() -> int:
             print(f"  - {f}")
         if len(files) > 10:
             print("  - ...")
+
+    if existing_media.get("audio"):
+        print("\npolicy note: audio binaries should not be stored in this repo; use _resources/MEDIA.csv URLs instead.")
+
+    if args.check_media:
+        print("\nMEDIA.csv audio URL check:")
+        print(f"- rows_total: {media_rows_total}")
+        print(f"- audio_rows: {media_audio_rows}")
+        print(f"- ok: {media_audio_ok}")
+        print(f"- missing_404: {media_audio_missing}")
+        print(f"- other_errors: {media_audio_errors}")
+        if media_audio_examples:
+            print("- examples:")
+            for ex in media_audio_examples:
+                print(f"  - {ex}")
 
     return 0
 
