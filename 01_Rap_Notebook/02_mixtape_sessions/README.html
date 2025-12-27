@@ -1,0 +1,1198 @@
+
+				<!DOCTYPE html>
+				<html>
+					<head>
+						<meta charset="UTF-8">
+						<meta name="viewport" content="width=device-width, initial-scale=1" />
+						<link rel="stylesheet" href="pluginAssets/jsdraw__markdownIt_editDrawingButton/markdownIt.css"><script type="application/javascript" src="pluginAssets/jsdraw__markdownIt_editDrawingButton/markdownIt-content.js"></script><link rel="stylesheet" href="pluginAssets/highlight.js/atom-one-light.css">
+						<title>README</title>
+					</head>
+					<body>
+						<div class="exported-note"><div class="exported-note-title">README</div>
+
+<style>
+		/* https://necolas.github.io/normalize.css/ */
+		html{line-height:1.15;-ms-text-size-adjust:100%;-webkit-text-size-adjust:100%}body{margin:0}
+		article,aside,footer,header,nav,section{display:block}h1{font-size:2em;margin:.67em 0}hr{box-sizing:content-box;height:0;overflow:visible}
+		pre{font-family:monospace,monospace;font-size:1em}a{background-color:transparent;-webkit-text-decoration-skip:objects}
+		b,strong{font-weight:bolder}small{font-size:80%}img{border-style:none}
+
+		body {
+			font-size: 15px;
+			color: #32373F;
+			word-wrap: break-word;
+			line-height: 1.6em;
+			background-color: #ffffff;
+			font-family: 'Avenir Next', 'Avenir', 'Arial', sans-serif;
+			padding-bottom: 0px;
+			padding-top: 0px;
+		}
+		kbd {
+			border: 1px solid rgb(220, 220, 220);
+			box-shadow: inset 0 -1px 0 rgb(220, 220, 220);
+			padding: 2px 4px;
+			border-radius: 3px;
+			background-color: rgb(243, 243, 243);
+		}
+
+		:root {
+			--scrollbar-size: 7px;
+		}
+
+		::-webkit-scrollbar {
+			width: var(--scrollbar-size);
+			height: var(--scrollbar-size);
+		}
+		::-webkit-scrollbar-thumb {
+			border-radius: calc(var(--scrollbar-size) / 2);
+		}
+		::-webkit-scrollbar-corner {
+			background: none;
+		}
+		::-webkit-scrollbar-track {
+			border: none;
+		}
+		::-webkit-scrollbar-thumb {
+			background: rgba(50, 55, 63, 0.54); 
+		}
+		::-webkit-scrollbar-track:hover {
+			background: rgba(0, 0, 0, 0.1); 
+		}
+		::-webkit-scrollbar-thumb:hover {
+			background: rgba(50, 55, 63, 0.63); 
+		}
+
+		
+
+		/* Remove top padding and margin from first child so that top of rendered text is aligned to top of text editor text */
+
+		#rendered-md > h1:first-child,
+		#rendered-md > h2:first-child,
+		#rendered-md > h3:first-child,
+		#rendered-md > h4:first-child,
+		#rendered-md > ul:first-child,
+		#rendered-md > ol:first-child,
+		#rendered-md > table:first-child,
+		#rendered-md > blockquote:first-child,
+		#rendered-md > img:first-child,
+		#rendered-md > p:first-child {
+			margin-top: 0;
+			padding-top: 0;
+		}
+		
+		p, h1, h2, h3, h4, h5, h6, ul, table {
+			margin-top: .6em;
+			margin-bottom: 1.35em;
+
+			/*
+				Adds support for RTL text in the note body. It automatically detects the direction using the content.
+				Issue: https://github.com/laurent22/joplin/issues/3991
+			*/
+			unicode-bidi: plaintext;
+		}
+
+		h1, h2, h3, h4, h5, h6, ul, table {
+			margin-bottom: 0.65em;
+		}
+
+		h1, h2, h3, h4, h5, h6 {
+			line-height: 1.5em;
+		}
+		h1 {
+			font-size: 1.5em;
+			font-weight: bold;
+			border-bottom: 1px solid #dddddd;
+			padding-bottom: .3em;
+		}
+		h2 {
+			font-size: 1.3em;
+			font-weight: bold;
+			padding-bottom: .1em; */
+		}
+		h3 {
+			font-size: 1.1em;
+			font-weight: bold;
+		}
+		h4, h5, h6 {
+			font-size: 1em;
+			font-weight: bold;
+		}
+
+		.exported-note-title {
+			font-size: 2em;
+			font-weight: bold;
+			margin-bottom: 0.8em;
+			line-height: 1.5em;
+			padding-bottom: .35em;
+			border-bottom: 1px solid #dddddd;
+		}
+
+		a {
+			color: #155BDA;
+		}
+		ul, ol {
+			padding-left: 0;
+			margin-left: 1.7em;
+		}
+		li {
+			margin-bottom: .4em;
+		}
+		li p {
+			margin-top: 0.2em;
+			margin-bottom: 0;
+		}
+
+		dt {
+			font-weight: bold;
+			margin-bottom: 0.25em;
+		}
+
+		dd {
+			margin-inline-start: 2.5em;
+			margin-bottom: 0.5em;
+		}
+
+		.resource-icon {
+			display: inline-block;
+			position: relative;
+			top: 0.3em;
+			text-decoration: none;
+			width: 1.2em;
+			height: 1.4em;
+			margin-right: 0.4em;
+			background-color:  #155BDA;
+		}
+    /* These icons are obtained from the wonderful ForkAwesome project by copying the src svgs 
+     * into the css classes below.
+     * svgs are obtained from https://github.com/ForkAwesome/Fork-Awesome/tree/master/src/icons/svg
+     * instead of the svg width, height property you must use a viewbox here, 0 0 1536 1792 is typically the actual size of the icon
+     * each line begins with the pre-amble -webkit-mask: url("data:image/svg+xml;utf8,
+     * and of course finishes with ");
+     * to prevent artifacts it is also necessary to include -webkit-mask-repeat: no-repeat;
+     * on the following line
+     * */
+		.fa-joplin {
+			/* Awesome Font file */
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M373.834 128C168.227 128 0 296.223 0 501.834v788.336C0 1495.778 168.227 1664 373.834 1664h788.336c205.608 0 373.83-168.222 373.83-373.83V501.834C1536 296.224 1367.778 128 1162.17 128zm397.222 205.431h417.424a7.132 7.132 0 0 1 7.132 7.133v132.552c0 4.461-3.619 8.073-8.077 8.073h-57.23c-24.168 0-43.768 19.338-44.284 43.374v2.377h-.017v136.191h-.053l-.466 509.375c-5.02 77.667-39.222 149.056-96.324 201.046-60.28 54.834-141.948 85.017-229.962 85.017-12.45 0-25.208-.61-37.907-1.785-92.157-8.682-181.494-48.601-251.662-112.438-71.99-65.517-117.147-150.03-127.164-238-11.226-98.763 23.42-192.783 95.045-257.937 81.99-74.637 198.185-101.768 316.613-75.704 5.574 1.227 9.55 6.282 9.55 11.997v199.52c-.199 2.625-1.481 6.599-8.183 2.896-.663-.365-1.194-.511-1.653-.531-21.987-10.587-45.159-17.57-68.559-19.916-.38-.04-.757-.124-1.138-.163-.537-.048-1.034-.033-1.556-.075-4.13-.354-8.183-.517-12.203-.58-.87-.011-1.771-.127-2.641-.127-.486 0-.951.05-1.437.057-1.464.011-2.886.115-4.33.163-2.76.102-5.497.211-8.182.448-.273.024-.547.07-.835.097-25.509 2.4-47.864 11.104-65.012 25.47-.954.802-1.974 1.53-2.9 2.36a1.34 1.34 0 0 1-.168.146c-23.96 21.8-34.881 53.872-30.726 90.316 4.62 40.737 26.94 81.156 62.841 113.823 35.908 32.67 80.335 52.977 125.113 57.186 35.118 3.36 66.547-3.919 89.899-20.461a97.255 97.255 0 0 0 9.365-7.501c2.925-2.661 5.569-5.5 8.086-8.416.3-.348.672-.673.975-1.024 8.253-9.864 14.222-21.067 17.996-33.148.639-2.034 1.051-4.148 1.564-6.227.381-1.563.81-3.106 1.112-4.693.555-2.784.923-5.632 1.253-8.49.086-.709.183-1.414.237-2.128.492-4.893.693-9.858.55-14.91h.013V521.623c-2.01-22.626-20.78-40.434-43.928-40.434h-57.23a8.071 8.071 0 0 1-8.077-8.073V340.564a7.132 7.132 0 0 1 7.136-7.133z'/></svg>");
+		}
+		.fa-file-image {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zm-128-448v320H256v-192l192-192 128 128 384-384zm-832-192c-106 0-192-86-192-192s86-192 192-192 192 86 192 192-86 192-192 192z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-pdf {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zm-514-593c25 20 53 38 84 56 42-5 81-7 117-7 67 0 152 8 177 49 7 10 13 28 2 52-1 1-2 3-3 4v1c-3 18-18 38-71 38-64 0-161-29-245-73-139 15-285 46-392 83-103 176-182 262-242 262-10 0-19-2-28-7l-24-12c-3-1-4-3-6-5-5-5-9-16-6-36 10-46 64-123 188-188 8-5 18-2 23 6 1 1 2 3 2 4 31-51 67-116 107-197 45-90 80-178 104-262-32-109-42-221-24-287 7-25 22-40 42-40h22c15 0 27 5 35 15 12 14 15 36 9 68-1 3-2 6-4 8 1 3 1 5 1 8v30c-1 63-2 123-14 192 35 105 87 190 146 238zm-576 411c30-14 73-57 137-158-75 58-122 124-137 158zm398-920c-10 28-10 76-2 132 3-16 5-31 7-44 2-17 5-31 7-43 1-3 2-5 4-8-1-1-1-3-2-5-1-18-7-29-13-36 0 2-1 3-1 4zm-124 661c88-35 186-63 284-81-10-8-20-15-29-23-49-43-93-103-127-176-19 61-47 126-83 197-15 28-30 56-45 83zm646-16c-5-5-31-24-140-24 49 18 94 28 124 28 9 0 14 0 18-1 0-1-1-2-2-3z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-word {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zM233 768v107h70l164 661h159l128-485c5-15 8-30 10-46 1-8 2-16 2-24h4l3 24c3 14 4 30 9 46l128 485h159l164-661h70V768h-300v107h90l-99 438c-4 16-6 33-7 46l-2 21h-4c0-6-2-14-3-21-3-13-5-30-9-46L825 768H711l-144 545c-4 16-5 33-8 46l-4 21h-4l-2-21c-1-13-3-30-7-46l-99-438h90V768H233z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-powerpoint {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zm-992-234v106h327v-106h-93v-167h137c43 0 82-2 118-15 90-31 146-124 146-233s-54-193-137-228c-38-15-84-19-130-19H416v107h92v555h-92zm353-280H650V882h120c35 0 62 6 83 18 36 21 56 62 56 115 0 56-20 99-62 120-21 10-47 15-78 15z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-excel {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zm-979-234v106h281v-106h-75l103-161c12-19 18-34 21-34h2c1 4 3 7 5 10 4 8 10 14 17 24l107 161h-76v106h291v-106h-68l-192-273 195-282h67V768H828v107h74l-103 159c-12 19-21 34-21 33h-2c-1-4-3-7-5-10-4-7-9-14-17-23L648 875h76V768H434v107h68l189 272-194 283h-68z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-audio {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zM620 850c12 5 20 17 20 30v544c0 13-8 25-20 30-4 1-8 2-12 2-8 0-16-3-23-9l-166-167H288c-18 0-32-14-32-32v-192c0-18 14-32 32-32h131l166-167c10-9 23-12 35-7zm417 689c19 0 37-8 50-24 83-102 129-231 129-363s-46-261-129-363c-22-28-63-32-90-10-28 23-32 63-9 91 65 80 100 178 100 282s-35 202-100 282c-23 28-19 68 9 90 12 10 26 15 40 15zm-211-148c17 0 34-7 47-20 56-60 87-137 87-219s-31-159-87-219c-24-26-65-27-91-3-25 24-27 65-2 91 33 36 52 82 52 131s-19 95-52 131c-25 26-23 67 2 91 13 11 29 17 44 17z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-video {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zM768 768c70 0 128 58 128 128v384c0 70-58 128-128 128H384c-70 0-128-58-128-128V896c0-70 58-128 128-128h384zm492 2c12 5 20 17 20 30v576c0 13-8 25-20 30-4 1-8 2-12 2-8 0-17-3-23-9l-265-266v-90l265-266c6-6 15-9 23-9 4 0 8 1 12 2z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-archive {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M640 384V256H512v128h128zm128 128V384H640v128h128zM640 640V512H512v128h128zm128 128V640H640v128h128zm700-388c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H768v128H640V128H128v1536h1280zM781 943c85 287 107 349 107 349 5 17 8 34 8 52 0 111-108 192-256 192s-256-81-256-192c0-18 3-35 8-52 0 0 21-62 120-396V768h128v128h79c29 0 54 19 62 47zm-141 465c71 0 128-29 128-64s-57-64-128-64-128 29-128 64 57 64 128 64z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-code {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zM480 768c11-14 31-17 45-6l51 38c14 11 17 31 6 45l-182 243 182 243c11 14 8 34-6 45l-51 38c-14 11-34 8-45-6l-226-301c-8-11-8-27 0-38zm802 301c8 11 8 27 0 38l-226 301c-11 14-31 17-45 6l-51-38c-14-11-17-31-6-45l182-243-182-243c-11-14-8-34 6-45l51-38c14-11 34-8 45 6zm-620 461c-18-3-29-20-26-37l138-831c3-18 20-29 37-26l63 10c18 3 29 20 26 37l-138 831c-3 18-20 29-37 26z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file-alt, .fa-file-csv {
+      /* fork-awesome doesn't have csv so we use the text icon */
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280zM384 800c0-18 14-32 32-32h704c18 0 32 14 32 32v64c0 18-14 32-32 32H416c-18 0-32-14-32-32v-64zm736 224c18 0 32 14 32 32v64c0 18-14 32-32 32H416c-18 0-32-14-32-32v-64c0-18 14-32 32-32h704zm0 256c18 0 32 14 32 32v64c0 18-14 32-32 32H416c-18 0-32-14-32-32v-64c0-18 14-32 32-32h704z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		.fa-file {
+			-webkit-mask: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1536 1792' xmlns='http://www.w3.org/2000/svg'><path d='M1468 380c37 37 68 111 68 164v1152c0 53-43 96-96 96H96c-53 0-96-43-96-96V96C0 43 43 0 96 0h896c53 0 127 31 164 68zm-444-244v376h376c-6-17-15-34-22-41l-313-313c-7-7-24-16-41-22zm384 1528V640H992c-53 0-96-43-96-96V128H128v1536h1280z'/></svg>");
+      -webkit-mask-repeat: no-repeat;
+		}
+		blockquote {
+			border-left: 4px solid rgb(220, 220, 220);
+			padding-left: 1.2em;
+			margin-left: 0;
+			opacity: 0.7;
+		}
+
+		.jop-tinymce table,
+		table {
+			text-align: left;
+			border-collapse: collapse;
+			border: 1px solid rgb(220, 220, 220);
+			background-color: #ffffff;
+		}
+
+		.jop-tinymce table td, .jop-tinymce table th,
+		table td, th {
+			text-align: left;
+			padding: .5em 1em .5em 1em;
+			font-size: 15;
+			color: #32373F;
+			font-family: 'Avenir Next', 'Avenir', 'Arial', sans-serif;
+		}
+
+		.jop-tinymce table td,
+		table td {
+			border: 1px solid rgb(220, 220, 220);
+		}
+
+		.jop-tinymce table th,
+		table th {
+			border: 1px solid rgb(220, 220, 220);
+			border-bottom: 2px solid rgb(220, 220, 220);
+			background-color: rgb(247, 247, 247);
+		}
+
+		.jop-tinymce table tr:nth-child(even),
+		table tr:nth-child(even) {
+			background-color: rgb(247, 247, 247);
+		}
+
+		.jop-tinymce table tr:hover,
+		table tr:hover {
+			background-color: #e5e5e5;
+		}
+
+		hr {
+			border: none;
+			border-bottom: 2px solid #dddddd;
+		}
+		img {
+			max-width: 100%;
+			height: auto;
+		}
+		
+		.inline-code,
+		.mce-content-body code {
+			border: 1px solid rgb(220, 220, 220);
+			background-color: rgb(243, 243, 243);
+			padding-right: .2em;
+			padding-left: .2em;
+			border-radius: .25em;
+			color: rgb(0,0,0);
+			font-size: .9em;
+		}
+
+		.highlighted-keyword {
+			background-color: #F3B717;
+			color: black;
+		}
+
+		
+	.not-loaded-resource img {
+		width: 1.15em;
+		height: 1.15em;
+		background: white;
+		padding: 2px !important;
+		border-radius: 2px;
+		box-shadow: 0 1px 3px #000000aa;
+	}
+
+	a.not-loaded-resource img {
+		margin-right: .2em;
+	}
+
+	a.not-loaded-resource {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+	}
+
+
+		.md-checkbox input[type=checkbox]:checked {
+			opacity: 0.7;
+		}
+
+		.jop-tinymce ul.joplin-checklist .checked,
+		.md-checkbox .checkbox-label-checked {
+			opacity: 0.5;
+		}
+
+		.exported-note {
+			padding: 1em;
+		}
+
+		.joplin-editable .joplin-source {
+			display: none;
+		}
+
+		mark {
+			background: #F7D26E;
+			color: black;
+		}
+
+		/* =============================================== */
+		/* For TinyMCE */
+		/* =============================================== */
+
+		.mce-content-body {
+			/* Note: we give a bit more padding at the bottom, to allow scrolling past the end of the document */
+			padding: 5px 10px 10em 0;
+		}
+
+		/*
+		.mce-content-body code {
+			background-color: transparent;
+		}
+		*/
+
+		.mce-content-body [data-mce-selected=inline-boundary] {
+			background-color: transparent;
+		}
+
+		.mce-content-body .joplin-editable {
+			cursor: pointer !important;
+		}
+
+		.mce-content-body.mce-content-readonly {
+			opacity: 0.5;
+		}
+
+		/* We need that to make sure click events have the A has a target */
+		.katex a span {
+			pointer-events: none;
+		}
+
+		.media-player {
+			width: 100%;
+			margin-top: 10px;
+		}
+
+		.media-player.media-pdf {
+			min-height: 35rem;
+			width: 100%;
+			max-width: 1000px;
+			margin: 0;
+			border: 0;
+			display: block;
+		}
+
+		/* Clear the CODE style if the element is within a joplin-editable block */
+		.mce-content-body .joplin-editable code {
+			border: none;
+			background: none;
+			padding: 0;
+			color: inherit;
+			font-size: inherit;
+		}
+
+		/* To make code blocks horizontally scrollable */
+		/* https://github.com/laurent22/joplin/issues/5740 */
+		pre.hljs {
+			overflow-x: auto;
+		}
+
+		.joplin-table-wrapper{
+			overflow-x: auto;
+			overflow-y: hidden;
+		}
+
+		/* =============================================== */
+		/* For TinyMCE */
+		/* =============================================== */
+
+		@media print {
+			body {
+				height: auto !important;
+			}
+
+			pre {
+				white-space: pre-wrap;
+			}
+
+			.code, .inline-code {
+				border: 1px solid #CBCBCB;
+			}
+
+			#joplin-container-content {
+				/* The height of the content is set dynamically by JavaScript (in updateBodyHeight) to go
+				   around various issues related to scrolling. However when printing we don't want this
+				   fixed size as that would crop the content. So we set it to auto here. "important" is
+				   needed to override the style set by JavaScript at the element-level. */
+				height: auto !important;
+			}
+		}
+	
+
+				/*
+					FOR THE MARKDOWN EDITOR
+				*/
+
+				/* Remove the indentation from the checkboxes at the root of the document
+				   (otherwise they are too far right), but keep it for their children to allow
+				   nested lists. Make sure this value matches the UL margin. */
+
+				li.md-checkbox {
+					list-style-type: none;
+				}
+
+				li.md-checkbox input[type=checkbox] {
+					margin-left: -1.71em;
+					margin-right: 0.7em;
+					position: relative;
+					top: 1px;
+				}
+				
+				ul.joplin-checklist {
+					list-style:none;
+				}
+
+				/*
+					FOR THE RICH TEXT EDITOR
+				*/
+
+				ul.joplin-checklist li::before {
+					content:"\f14a";
+					font-family:"Font Awesome 5 Free";
+					background-size: 16px 16px;
+					pointer-events: all;
+					cursor: pointer;
+					width: 1em;
+					height: 1em;
+					margin-left: -1.3em;
+					position: absolute;
+					color: #32373F;
+				}
+
+				.joplin-checklist li:not(.checked)::before {
+					content:"\f0c8";
+				}
+.mermaid { width: 640px; }
+pre.mermaid[data-processed=true] { white-space: unset; }
+.mermaid-export-graph {
+					opacity: 0;
+					height: 0;
+					z-index: 1;
+					position: relative;
+				} 
+				.joplin-editable:hover .mermaid-export-graph,
+				.joplin-editable .mermaid-export-graph:has(:focus-visible) {
+					opacity: 1;
+				}
+				.mermaid-export-graph > button:hover {
+					background-color: #CBDAF1 !important;
+				}</style><div id="rendered-md"><h1 id="ws-a-nodejs-websocket-library">ws: a Node.js WebSocket library</h1>
+<p><a data-from-md title='https://www.npmjs.com/package/ws' href='https://www.npmjs.com/package/ws'><img src="https://img.shields.io/npm/v/ws.svg?logo=npm" alt="Version npm"></a><br>
+<a data-from-md title='https://github.com/websockets/ws/actions?query=workflow%3ACI+branch%3Amaster' href='https://github.com/websockets/ws/actions?query=workflow%3ACI+branch%3Amaster'><img src="https://img.shields.io/github/actions/workflow/status/websockets/ws/ci.yml?branch=master&amp;label=CI&amp;logo=github" alt="CI"></a><br>
+<a data-from-md title='https://coveralls.io/github/websockets/ws' href='https://coveralls.io/github/websockets/ws'><img src="https://img.shields.io/coveralls/websockets/ws/master.svg?logo=coveralls" alt="Coverage Status"></a></p>
+<p>ws is a simple to use, blazing fast, and thoroughly tested WebSocket client and<br>
+server implementation.</p>
+<p>Passes the quite extensive Autobahn test suite: <a data-from-md title='http://websockets.github.io/ws/autobahn/servers/' href='http://websockets.github.io/ws/autobahn/servers/'>server</a>,<br>
+<a data-from-md title='http://websockets.github.io/ws/autobahn/clients/' href='http://websockets.github.io/ws/autobahn/clients/'>client</a>.</p>
+<p><strong>Note</strong>: This module does not work in the browser. The client in the docs is a<br>
+reference to a backend with the role of a client in the WebSocket communication.<br>
+Browser clients must use the native<br>
+<a data-from-md title='https://developer.mozilla.org/en-US/docs/Web/API/WebSocket' href='https://developer.mozilla.org/en-US/docs/Web/API/WebSocket'><code class="inline-code">WebSocket</code></a><br>
+object. To make the same code work seamlessly on Node.js and the browser, you<br>
+can use one of the many wrappers available on npm, like<br>
+<a data-from-md title='https://github.com/heineiuo/isomorphic-ws' href='https://github.com/heineiuo/isomorphic-ws'>isomorphic-ws</a>.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul>
+<li><a data-from-md title='#protocol-support' href='#protocol-support'>Protocol support</a></li>
+<li><a data-from-md title='#installing' href='#installing'>Installing</a>
+<ul>
+<li><a data-from-md title='#opt-in-for-performance' href='#opt-in-for-performance'>Opt-in for performance</a>
+<ul>
+<li><a data-from-md title='#legacy-opt-in-for-performance' href='#legacy-opt-in-for-performance'>Legacy opt-in for performance</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a data-from-md title='#api-docs' href='#api-docs'>API docs</a></li>
+<li><a data-from-md title='#websocket-compression' href='#websocket-compression'>WebSocket compression</a></li>
+<li><a data-from-md title='#usage-examples' href='#usage-examples'>Usage examples</a>
+<ul>
+<li><a data-from-md title='#sending-and-receiving-text-data' href='#sending-and-receiving-text-data'>Sending and receiving text data</a></li>
+<li><a data-from-md title='#sending-binary-data' href='#sending-binary-data'>Sending binary data</a></li>
+<li><a data-from-md title='#simple-server' href='#simple-server'>Simple server</a></li>
+<li><a data-from-md title='#external-https-server' href='#external-https-server'>External HTTP/S server</a></li>
+<li><a data-from-md title='#multiple-servers-sharing-a-single-https-server' href='#multiple-servers-sharing-a-single-https-server'>Multiple servers sharing a single HTTP/S server</a></li>
+<li><a data-from-md title='#client-authentication' href='#client-authentication'>Client authentication</a></li>
+<li><a data-from-md title='#server-broadcast' href='#server-broadcast'>Server broadcast</a></li>
+<li><a data-from-md title='#round-trip-time' href='#round-trip-time'>Round-trip time</a></li>
+<li><a data-from-md title='#use-the-nodejs-streams-api' href='#use-the-nodejs-streams-api'>Use the Node.js streams API</a></li>
+<li><a data-from-md title='#other-examples' href='#other-examples'>Other examples</a></li>
+</ul>
+</li>
+<li><a data-from-md title='#faq' href='#faq'>FAQ</a>
+<ul>
+<li><a data-from-md title='#how-to-get-the-ip-address-of-the-client' href='#how-to-get-the-ip-address-of-the-client'>How to get the IP address of the client?</a></li>
+<li><a data-from-md title='#how-to-detect-and-close-broken-connections' href='#how-to-detect-and-close-broken-connections'>How to detect and close broken connections?</a></li>
+<li><a data-from-md title='#how-to-connect-via-a-proxy' href='#how-to-connect-via-a-proxy'>How to connect via a proxy?</a></li>
+</ul>
+</li>
+<li><a data-from-md title='#changelog' href='#changelog'>Changelog</a></li>
+<li><a data-from-md title='#license' href='#license'>License</a></li>
+</ul>
+<h2 id="protocol-support">Protocol support</h2>
+<ul>
+<li><strong>HyBi drafts 07-12</strong> (Use the option <code class="inline-code">protocolVersion: 8</code>)</li>
+<li><strong>HyBi drafts 13-17</strong> (Current default, alternatively option<br>
+<code class="inline-code">protocolVersion: 13</code>)</li>
+</ul>
+<h2 id="installing">Installing</h2>
+<div class="joplin-editable"><pre class="joplin-source" data-joplin-language="" data-joplin-source-open="```&#10;" data-joplin-source-close="&#10;```">npm install ws</pre><pre class="hljs"><code>npm <span class="hljs-keyword">install</span> ws</code></pre></div>
+<h3 id="opt-in-for-performance">Opt-in for performance</h3>
+<p><a data-from-md title='https://github.com/websockets/bufferutil' href='https://github.com/websockets/bufferutil'>bufferutil</a> is an optional module that can be installed alongside the ws<br>
+module:</p>
+<div class="joplin-editable"><pre class="joplin-source" data-joplin-language="" data-joplin-source-open="```&#10;" data-joplin-source-close="&#10;```">npm install --save-optional bufferutil</pre><pre class="hljs"><code>npm install --<span class="hljs-keyword">save</span>-<span class="hljs-keyword">optional</span> bufferutil</code></pre></div>
+<p>This is a binary addon that improves the performance of certain operations such<br>
+as masking and unmasking the data payload of the WebSocket frames. Prebuilt<br>
+binaries are available for the most popular platforms, so you don't necessarily<br>
+need to have a C++ compiler installed on your machine.</p>
+<p>To force ws to not use bufferutil, use the<br>
+<a data-from-md title='./doc/ws.md#ws_no_buffer_util' href='./doc/ws.md#ws_no_buffer_util'><code class="inline-code">WS_NO_BUFFER_UTIL</code></a> environment variable. This<br>
+can be useful to enhance security in systems where a user can put a package in<br>
+the package search path of an application of another user, due to how the<br>
+Node.js resolver algorithm works.</p>
+<h4 id="legacy-opt-in-for-performance">Legacy opt-in for performance</h4>
+<p>If you are running on an old version of Node.js (prior to v18.14.0), ws also<br>
+supports the <a data-from-md title='https://github.com/websockets/utf-8-validate' href='https://github.com/websockets/utf-8-validate'>utf-8-validate</a> module:</p>
+<div class="joplin-editable"><pre class="joplin-source" data-joplin-language="" data-joplin-source-open="```&#10;" data-joplin-source-close="&#10;```">npm install --save-optional utf-8-validate</pre><pre class="hljs"><code>npm install --<span class="hljs-keyword">save</span>-<span class="hljs-keyword">optional</span> utf-<span class="hljs-number">8</span>-validate</code></pre></div>
+<p>This contains a binary polyfill for <a data-from-md title='https://nodejs.org/api/buffer.html#bufferisutf8input' href='https://nodejs.org/api/buffer.html#bufferisutf8input'><code class="inline-code">buffer.isUtf8()</code></a>.</p>
+<p>To force ws not to use utf-8-validate, use the<br>
+<a data-from-md title='./doc/ws.md#ws_no_utf_8_validate' href='./doc/ws.md#ws_no_utf_8_validate'><code class="inline-code">WS_NO_UTF_8_VALIDATE</code></a> environment variable.</p>
+<h2 id="api-docs">API docs</h2>
+<p>See <a data-from-md title='./doc/ws.md' href='./doc/ws.md'><code class="inline-code">/doc/ws.md</code></a> for Node.js-like documentation of ws classes and<br>
+utility functions.</p>
+<h2 id="websocket-compression">WebSocket compression</h2>
+<p>ws supports the <a data-from-md title='https://tools.ietf.org/html/rfc7692' href='https://tools.ietf.org/html/rfc7692'>permessage-deflate extension</a> which enables<br>
+the client and server to negotiate a compression algorithm and its parameters,<br>
+and then selectively apply it to the data payloads of each WebSocket message.</p>
+<p>The extension is disabled by default on the server and enabled by default on the<br>
+client. It adds a significant overhead in terms of performance and memory<br>
+consumption so we suggest to enable it only if it is really needed.</p>
+<p>Note that Node.js has a variety of issues with high-performance compression,<br>
+where increased concurrency, especially on Linux, can lead to <a data-from-md title='https://github.com/nodejs/node/issues/8871' href='https://github.com/nodejs/node/issues/8871'>catastrophic<br>
+memory fragmentation</a> and slow performance. If you intend to use<br>
+permessage-deflate in production, it is worthwhile to set up a test<br>
+representative of your workload and ensure Node.js/zlib will handle it with<br>
+acceptable performance and memory usage.</p>
+<p>Tuning of permessage-deflate can be done via the options defined below. You can<br>
+also use <code class="inline-code">zlibDeflateOptions</code> and <code class="inline-code">zlibInflateOptions</code>, which is passed directly<br>
+into the creation of <a data-from-md title='https://nodejs.org/api/zlib.html#zlib_zlib_createdeflateraw_options' href='https://nodejs.org/api/zlib.html#zlib_zlib_createdeflateraw_options'>raw deflate/inflate streams</a>.</p>
+<p>See <a data-from-md title='./doc/ws.md#new-websocketserveroptions-callback' href='./doc/ws.md#new-websocketserveroptions-callback'>the docs</a> for more options.</p>
+<div class="joplin-editable"><pre class="joplin-source" data-joplin-language="js" data-joplin-source-open="```js&#10;" data-joplin-source-close="&#10;```">import WebSocket, { WebSocketServer } from 'ws';
+
+const wss = new WebSocketServer({
+  port: 8080,
+  perMessageDeflate: {
+    zlibDeflateOptions: {
+      // See zlib defaults.
+      chunkSize: 1024,
+      memLevel: 7,
+      level: 3
+    },
+    zlibInflateOptions: {
+      chunkSize: 10 * 1024
+    },
+    // Other options settable:
+    clientNoContextTakeover: true, // Defaults to negotiated value.
+    serverNoContextTakeover: true, // Defaults to negotiated value.
+    serverMaxWindowBits: 10, // Defaults to negotiated value.
+    // Below options specified as default values.
+    concurrencyLimit: 10, // Limits zlib concurrency for perf.
+    threshold: 1024 // Size (in bytes) below which messages
+    // should not be compressed if context takeover is disabled.
+  }
+});</pre><pre class="hljs"><code><span class="hljs-keyword">import</span> <span class="hljs-title class_">WebSocket</span>, { <span class="hljs-title class_">WebSocketServer</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;ws&#x27;</span>;
+
+<span class="hljs-keyword">const</span> wss = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebSocketServer</span>({
+  <span class="hljs-attr">port</span>: <span class="hljs-number">8080</span>,
+  <span class="hljs-attr">perMessageDeflate</span>: {
+    <span class="hljs-attr">zlibDeflateOptions</span>: {
+      <span class="hljs-comment">// See zlib defaults.</span>
+      <span class="hljs-attr">chunkSize</span>: <span class="hljs-number">1024</span>,
+      <span class="hljs-attr">memLevel</span>: <span class="hljs-number">7</span>,
+      <span class="hljs-attr">level</span>: <span class="hljs-number">3</span>
+    },
+    <span class="hljs-attr">zlibInflateOptions</span>: {
+      <span class="hljs-attr">chunkSize</span>: <span class="hljs-number">10</span> * <span class="hljs-number">1024</span>
+    },
+    <span class="hljs-comment">// Other options settable:</span>
+    <span class="hljs-attr">clientNoContextTakeover</span>: <span class="hljs-literal">true</span>, <span class="hljs-comment">// Defaults to negotiated value.</span>
+    <span class="hljs-attr">serverNoContextTakeover</span>: <span class="hljs-literal">true</span>, <span class="hljs-comment">// Defaults to negotiated value.</span>
+    <span class="hljs-attr">serverMaxWindowBits</span>: <span class="hljs-number">10</span>, <span class="hljs-comment">// Defaults to negotiated value.</span>
+    <span class="hljs-comment">// Below options specified as default values.</span>
+    <span class="hljs-attr">concurrencyLimit</span>: <span class="hljs-number">10</span>, <span class="hljs-comment">// Limits zlib concurrency for perf.</span>
+    <span class="hljs-attr">threshold</span>: <span class="hljs-number">1024</span> <span class="hljs-comment">// Size (in bytes) below which messages</span>
+    <span class="hljs-comment">// should not be compressed if context takeover is disabled.</span>
+  }
+});</code></pre></div>
+<p>The client will only use the extension if it is supported and enabled on the<br>
+server. To always disable the extension on the client, set the<br>
+<code class="inline-code">perMessageDeflate</code> option to <code class="inline-code">false</code>.</p>
+<div class="joplin-editable"><pre class="joplin-source" data-joplin-language="js" data-joplin-source-open="```js&#10;" data-joplin-source-close="&#10;```">import WebSocket from 'ws';
+
+const ws = new WebSocket('ws://www.host.com/path', {
+  perMessageDeflate: false
+});</pre><pre class="hljs"><code><span class="hljs-keyword">import</span> <span class="hljs-title class_">WebSocket</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;ws&#x27;</span>;
+
+<span class="hljs-keyword">const</span> ws = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebSocket</span>(<span class="hljs-string">&#x27;ws://www.host.com/path&#x27;</span>, {
+  <span class="hljs-attr">perMessageDeflate</span>: <span class="hljs-literal">false</span>
+});</code></pre></div>
+<h2 id="usage-examples">Usage examples</h2>
+<h3 id="sending-and-receiving-text-data">Sending and receiving text data</h3>
+<div class="joplin-editable"><pre class="joplin-source" data-joplin-language="js" data-joplin-source-open="```js&#10;" data-joplin-source-close="&#10;```">import WebSocket from 'ws';
+
+const ws = new WebSocket('ws://www.host.com/path');
+
+ws.on('error', console.error);
+
+ws.on('open', function open() {
+  ws.send('something');
+});
+
+ws.on('message', function message(data) {
+  console.log('received: %s', data);
+});</pre><pre class="hljs"><code><span class="hljs-keyword">import</span> <span class="hljs-title class_">WebSocket</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;ws&#x27;</span>;
+
+<span class="hljs-keyword">const</span> ws = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebSocket</span>(<span class="hljs-string">&#x27;ws://www.host.com/path&#x27;</span>);
+
+ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;error&#x27;</span>, <span class="hljs-variable language_">console</span>.<span class="hljs-property">error</span>);
+
+ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;open&#x27;</span>, <span class="hljs-keyword">function</span> <span class="hljs-title function_">open</span>(<span class="hljs-params"></span>) {
+  ws.<span class="hljs-title function_">send</span>(<span class="hljs-string">&#x27;something&#x27;</span>);
+});
+
+ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;message&#x27;</span>, <span class="hljs-keyword">function</span> <span class="hljs-title function_">message</span>(<span class="hljs-params">data</span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;received: %s&#x27;</span>, data);
+});</code></pre></div>
+<h3 id="sending-binary-data">Sending binary data</h3>
+<div class="joplin-editable"><pre class="joplin-source" data-joplin-language="js" data-joplin-source-open="```js&#10;" data-joplin-source-close="&#10;```">import WebSocket from 'ws';
+
+const ws = new WebSocket('ws://www.host.com/path');
+
+ws.on('error', console.error);
+
+ws.on('open', function open() {
+  const array = new Float32Array(5);
+
+  for (var i = 0; i &lt; array.length; ++i) {
+    array[i] = i / 2;
+  }
+
+  ws.send(array);
+});</pre><pre class="hljs"><code><span class="hljs-keyword">import</span> <span class="hljs-title class_">WebSocket</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;ws&#x27;</span>;
+
+<span class="hljs-keyword">const</span> ws = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebSocket</span>(<span class="hljs-string">&#x27;ws://www.host.com/path&#x27;</span>);
+
+ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;error&#x27;</span>, <span class="hljs-variable language_">console</span>.<span class="hljs-property">error</span>);
+
+ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;open&#x27;</span>, <span class="hljs-keyword">function</span> <span class="hljs-title function_">open</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> array = <span class="hljs-keyword">new</span> <span class="hljs-title class_">Float32Array</span>(<span class="hljs-number">5</span>);
+
+  <span class="hljs-keyword">for</span> (<span class="hljs-keyword">var</span> i = <span class="hljs-number">0</span>; i &lt; array.<span class="hljs-property">length</span>; ++i) {
+    array[i] = i / <span class="hljs-number">2</span>;
+  }
+
+  ws.<span class="hljs-title function_">send</span>(array);
+});</code></pre></div>
+<h3 id="simple-server">Simple server</h3>
+<div class="joplin-editable"><pre class="joplin-source" data-joplin-language="js" data-joplin-source-open="```js&#10;" data-joplin-source-close="&#10;```">import { WebSocketServer } from 'ws';
+
+const wss = new WebSocketServer({ port: 8080 });
+
+wss.on('connection', function connection(ws) {
+  ws.on('error', console.error);
+
+  ws.on('message', function message(data) {
+    console.log('received: %s', data);
+  });
+
+  ws.send('something');
+});</pre><pre class="hljs"><code><span class="hljs-keyword">import</span> { <span class="hljs-title class_">WebSocketServer</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;ws&#x27;</span>;
+
+<span class="hljs-keyword">const</span> wss = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebSocketServer</span>({ <span class="hljs-attr">port</span>: <span class="hljs-number">8080</span> });
+
+wss.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;connection&#x27;</span>, <span class="hljs-keyword">function</span> <span class="hljs-title function_">connection</span>(<span class="hljs-params">ws</span>) {
+  ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;error&#x27;</span>, <span class="hljs-variable language_">console</span>.<span class="hljs-property">error</span>);
+
+  ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;message&#x27;</span>, <span class="hljs-keyword">function</span> <span class="hljs-title function_">message</span>(<span class="hljs-params">data</span>) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;received: %s&#x27;</span>, data);
+  });
+
+  ws.<span class="hljs-title function_">send</span>(<span class="hljs-string">&#x27;something&#x27;</span>);
+});</code></pre></div>
+<h3 id="external-https-server">External HTTP/S server</h3>
+<div class="joplin-editable"><pre class="joplin-source" data-joplin-language="js" data-joplin-source-open="```js&#10;" data-joplin-source-close="&#10;```">import { createServer } from 'https';
+import { readFileSync } from 'fs';
+import { WebSocketServer } from 'ws';
+
+const server = createServer({
+  cert: readFileSync('/path/to/cert.pem'),
+  key: readFileSync('/path/to/key.pem')
+});
+const wss = new WebSocketServer({ server });
+
+wss.on('connection', function connection(ws) {
+  ws.on('error', console.error);
+
+  ws.on('message', function message(data) {
+    console.log('received: %s', data);
+  });
+
+  ws.send('something');
+});
+
+server.listen(8080);</pre><pre class="hljs"><code><span class="hljs-keyword">import</span> { createServer } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;https&#x27;</span>;
+<span class="hljs-keyword">import</span> { readFileSync } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;fs&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">WebSocketServer</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;ws&#x27;</span>;
+
+<span class="hljs-keyword">const</span> server = <span class="hljs-title function_">createServer</span>({
+  <span class="hljs-attr">cert</span>: <span class="hljs-title function_">readFileSync</span>(<span class="hljs-string">&#x27;/path/to/cert.pem&#x27;</span>),
+  <span class="hljs-attr">key</span>: <span class="hljs-title function_">readFileSync</span>(<span class="hljs-string">&#x27;/path/to/key.pem&#x27;</span>)
+});
+<span class="hljs-keyword">const</span> wss = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebSocketServer</span>({ server });
+
+wss.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;connection&#x27;</span>, <span class="hljs-keyword">function</span> <span class="hljs-title function_">connection</span>(<span class="hljs-params">ws</span>) {
+  ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;error&#x27;</span>, <span class="hljs-variable language_">console</span>.<span class="hljs-property">error</span>);
+
+  ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;message&#x27;</span>, <span class="hljs-keyword">function</span> <span class="hljs-title function_">message</span>(<span class="hljs-params">data</span>) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;received: %s&#x27;</span>, data);
+  });
+
+  ws.<span class="hljs-title function_">send</span>(<span class="hljs-string">&#x27;something&#x27;</span>);
+});
+
+server.<span class="hljs-title function_">listen</span>(<span class="hljs-number">8080</span>);</code></pre></div>
+<h3 id="multiple-servers-sharing-a-single-https-server">Multiple servers sharing a single HTTP/S server</h3>
+<div class="joplin-editable"><pre class="joplin-source" data-joplin-language="js" data-joplin-source-open="```js&#10;" data-joplin-source-close="&#10;```">import { createServer } from 'http';
+import { WebSocketServer } from 'ws';
+
+const server = createServer();
+const wss1 = new WebSocketServer({ noServer: true });
+const wss2 = new WebSocketServer({ noServer: true });
+
+wss1.on('connection', function connection(ws) {
+  ws.on('error', console.error);
+
+  // ...
+});
+
+wss2.on('connection', function connection(ws) {
+  ws.on('error', console.error);
+
+  // ...
+});
+
+server.on('upgrade', function upgrade(request, socket, head) {
+  const { pathname } = new URL(request.url, 'wss://base.url');
+
+  if (pathname === '/foo') {
+    wss1.handleUpgrade(request, socket, head, function done(ws) {
+      wss1.emit('connection', ws, request);
+    });
+  } else if (pathname === '/bar') {
+    wss2.handleUpgrade(request, socket, head, function done(ws) {
+      wss2.emit('connection', ws, request);
+    });
+  } else {
+    socket.destroy();
+  }
+});
+
+server.listen(8080);</pre><pre class="hljs"><code><span class="hljs-keyword">import</span> { createServer } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;http&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">WebSocketServer</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;ws&#x27;</span>;
+
+<span class="hljs-keyword">const</span> server = <span class="hljs-title function_">createServer</span>();
+<span class="hljs-keyword">const</span> wss1 = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebSocketServer</span>({ <span class="hljs-attr">noServer</span>: <span class="hljs-literal">true</span> });
+<span class="hljs-keyword">const</span> wss2 = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebSocketServer</span>({ <span class="hljs-attr">noServer</span>: <span class="hljs-literal">true</span> });
+
+wss1.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;connection&#x27;</span>, <span class="hljs-keyword">function</span> <span class="hljs-title function_">connection</span>(<span class="hljs-params">ws</span>) {
+  ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;error&#x27;</span>, <span class="hljs-variable language_">console</span>.<span class="hljs-property">error</span>);
+
+  <span class="hljs-comment">// ...</span>
+});
+
+wss2.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;connection&#x27;</span>, <span class="hljs-keyword">function</span> <span class="hljs-title function_">connection</span>(<span class="hljs-params">ws</span>) {
+  ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;error&#x27;</span>, <span class="hljs-variable language_">console</span>.<span class="hljs-property">error</span>);
+
+  <span class="hljs-comment">// ...</span>
+});
+
+server.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;upgrade&#x27;</span>, <span class="hljs-keyword">function</span> <span class="hljs-title function_">upgrade</span>(<span class="hljs-params">request, socket, head</span>) {
+  <span class="hljs-keyword">const</span> { pathname } = <span class="hljs-keyword">new</span> <span class="hljs-title function_">URL</span>(request.<span class="hljs-property">url</span>, <span class="hljs-string">&#x27;wss://base.url&#x27;</span>);
+
+  <span class="hljs-keyword">if</span> (pathname === <span class="hljs-string">&#x27;/foo&#x27;</span>) {
+    wss1.<span class="hljs-title function_">handleUpgrade</span>(request, socket, head, <span class="hljs-keyword">function</span> <span class="hljs-title function_">done</span>(<span class="hljs-params">ws</span>) {
+      wss1.<span class="hljs-title function_">emit</span>(<span class="hljs-string">&#x27;connection&#x27;</span>, ws, request);
+    });
+  } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (pathname === <span class="hljs-string">&#x27;/bar&#x27;</span>) {
+    wss2.<span class="hljs-title function_">handleUpgrade</span>(request, socket, head, <span class="hljs-keyword">function</span> <span class="hljs-title function_">done</span>(<span class="hljs-params">ws</span>) {
+      wss2.<span class="hljs-title function_">emit</span>(<span class="hljs-string">&#x27;connection&#x27;</span>, ws, request);
+    });
+  } <span class="hljs-keyword">else</span> {
+    socket.<span class="hljs-title function_">destroy</span>();
+  }
+});
+
+server.<span class="hljs-title function_">listen</span>(<span class="hljs-number">8080</span>);</code></pre></div>
+<h3 id="client-authentication">Client authentication</h3>
+<div class="joplin-editable"><pre class="joplin-source" data-joplin-language="js" data-joplin-source-open="```js&#10;" data-joplin-source-close="&#10;```">import { createServer } from 'http';
+import { WebSocketServer } from 'ws';
+
+function onSocketError(err) {
+  console.error(err);
+}
+
+const server = createServer();
+const wss = new WebSocketServer({ noServer: true });
+
+wss.on('connection', function connection(ws, request, client) {
+  ws.on('error', console.error);
+
+  ws.on('message', function message(data) {
+    console.log(`Received message ${data} from user ${client}`);
+  });
+});
+
+server.on('upgrade', function upgrade(request, socket, head) {
+  socket.on('error', onSocketError);
+
+  // This function is not defined on purpose. Implement it with your own logic.
+  authenticate(request, function next(err, client) {
+    if (err || !client) {
+      socket.write('HTTP/1.1 401 Unauthorized\r\n\r\n');
+      socket.destroy();
+      return;
+    }
+
+    socket.removeListener('error', onSocketError);
+
+    wss.handleUpgrade(request, socket, head, function done(ws) {
+      wss.emit('connection', ws, request, client);
+    });
+  });
+});
+
+server.listen(8080);</pre><pre class="hljs"><code><span class="hljs-keyword">import</span> { createServer } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;http&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">WebSocketServer</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;ws&#x27;</span>;
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">onSocketError</span>(<span class="hljs-params">err</span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">error</span>(err);
+}
+
+<span class="hljs-keyword">const</span> server = <span class="hljs-title function_">createServer</span>();
+<span class="hljs-keyword">const</span> wss = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebSocketServer</span>({ <span class="hljs-attr">noServer</span>: <span class="hljs-literal">true</span> });
+
+wss.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;connection&#x27;</span>, <span class="hljs-keyword">function</span> <span class="hljs-title function_">connection</span>(<span class="hljs-params">ws, request, client</span>) {
+  ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;error&#x27;</span>, <span class="hljs-variable language_">console</span>.<span class="hljs-property">error</span>);
+
+  ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;message&#x27;</span>, <span class="hljs-keyword">function</span> <span class="hljs-title function_">message</span>(<span class="hljs-params">data</span>) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Received message <span class="hljs-subst">${data}</span> from user <span class="hljs-subst">${client}</span>`</span>);
+  });
+});
+
+server.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;upgrade&#x27;</span>, <span class="hljs-keyword">function</span> <span class="hljs-title function_">upgrade</span>(<span class="hljs-params">request, socket, head</span>) {
+  socket.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;error&#x27;</span>, onSocketError);
+
+  <span class="hljs-comment">// This function is not defined on purpose. Implement it with your own logic.</span>
+  <span class="hljs-title function_">authenticate</span>(request, <span class="hljs-keyword">function</span> <span class="hljs-title function_">next</span>(<span class="hljs-params">err, client</span>) {
+    <span class="hljs-keyword">if</span> (err || !client) {
+      socket.<span class="hljs-title function_">write</span>(<span class="hljs-string">&#x27;HTTP/1.1 401 Unauthorized\r\n\r\n&#x27;</span>);
+      socket.<span class="hljs-title function_">destroy</span>();
+      <span class="hljs-keyword">return</span>;
+    }
+
+    socket.<span class="hljs-title function_">removeListener</span>(<span class="hljs-string">&#x27;error&#x27;</span>, onSocketError);
+
+    wss.<span class="hljs-title function_">handleUpgrade</span>(request, socket, head, <span class="hljs-keyword">function</span> <span class="hljs-title function_">done</span>(<span class="hljs-params">ws</span>) {
+      wss.<span class="hljs-title function_">emit</span>(<span class="hljs-string">&#x27;connection&#x27;</span>, ws, request, client);
+    });
+  });
+});
+
+server.<span class="hljs-title function_">listen</span>(<span class="hljs-number">8080</span>);</code></pre></div>
+<p>Also see the provided <a data-from-md title='./examples/express-session-parse' href='./examples/express-session-parse'>example</a> using <code class="inline-code">express-session</code>.</p>
+<h3 id="server-broadcast">Server broadcast</h3>
+<p>A client WebSocket broadcasting to all connected WebSocket clients, including<br>
+itself.</p>
+<div class="joplin-editable"><pre class="joplin-source" data-joplin-language="js" data-joplin-source-open="```js&#10;" data-joplin-source-close="&#10;```">import WebSocket, { WebSocketServer } from 'ws';
+
+const wss = new WebSocketServer({ port: 8080 });
+
+wss.on('connection', function connection(ws) {
+  ws.on('error', console.error);
+
+  ws.on('message', function message(data, isBinary) {
+    wss.clients.forEach(function each(client) {
+      if (client.readyState === WebSocket.OPEN) {
+        client.send(data, { binary: isBinary });
+      }
+    });
+  });
+});</pre><pre class="hljs"><code><span class="hljs-keyword">import</span> <span class="hljs-title class_">WebSocket</span>, { <span class="hljs-title class_">WebSocketServer</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;ws&#x27;</span>;
+
+<span class="hljs-keyword">const</span> wss = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebSocketServer</span>({ <span class="hljs-attr">port</span>: <span class="hljs-number">8080</span> });
+
+wss.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;connection&#x27;</span>, <span class="hljs-keyword">function</span> <span class="hljs-title function_">connection</span>(<span class="hljs-params">ws</span>) {
+  ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;error&#x27;</span>, <span class="hljs-variable language_">console</span>.<span class="hljs-property">error</span>);
+
+  ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;message&#x27;</span>, <span class="hljs-keyword">function</span> <span class="hljs-title function_">message</span>(<span class="hljs-params">data, isBinary</span>) {
+    wss.<span class="hljs-property">clients</span>.<span class="hljs-title function_">forEach</span>(<span class="hljs-keyword">function</span> <span class="hljs-title function_">each</span>(<span class="hljs-params">client</span>) {
+      <span class="hljs-keyword">if</span> (client.<span class="hljs-property">readyState</span> === <span class="hljs-title class_">WebSocket</span>.<span class="hljs-property">OPEN</span>) {
+        client.<span class="hljs-title function_">send</span>(data, { <span class="hljs-attr">binary</span>: isBinary });
+      }
+    });
+  });
+});</code></pre></div>
+<p>A client WebSocket broadcasting to every other connected WebSocket clients,<br>
+excluding itself.</p>
+<div class="joplin-editable"><pre class="joplin-source" data-joplin-language="js" data-joplin-source-open="```js&#10;" data-joplin-source-close="&#10;```">import WebSocket, { WebSocketServer } from 'ws';
+
+const wss = new WebSocketServer({ port: 8080 });
+
+wss.on('connection', function connection(ws) {
+  ws.on('error', console.error);
+
+  ws.on('message', function message(data, isBinary) {
+    wss.clients.forEach(function each(client) {
+      if (client !== ws &amp;&amp; client.readyState === WebSocket.OPEN) {
+        client.send(data, { binary: isBinary });
+      }
+    });
+  });
+});</pre><pre class="hljs"><code><span class="hljs-keyword">import</span> <span class="hljs-title class_">WebSocket</span>, { <span class="hljs-title class_">WebSocketServer</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;ws&#x27;</span>;
+
+<span class="hljs-keyword">const</span> wss = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebSocketServer</span>({ <span class="hljs-attr">port</span>: <span class="hljs-number">8080</span> });
+
+wss.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;connection&#x27;</span>, <span class="hljs-keyword">function</span> <span class="hljs-title function_">connection</span>(<span class="hljs-params">ws</span>) {
+  ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;error&#x27;</span>, <span class="hljs-variable language_">console</span>.<span class="hljs-property">error</span>);
+
+  ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;message&#x27;</span>, <span class="hljs-keyword">function</span> <span class="hljs-title function_">message</span>(<span class="hljs-params">data, isBinary</span>) {
+    wss.<span class="hljs-property">clients</span>.<span class="hljs-title function_">forEach</span>(<span class="hljs-keyword">function</span> <span class="hljs-title function_">each</span>(<span class="hljs-params">client</span>) {
+      <span class="hljs-keyword">if</span> (client !== ws &amp;&amp; client.<span class="hljs-property">readyState</span> === <span class="hljs-title class_">WebSocket</span>.<span class="hljs-property">OPEN</span>) {
+        client.<span class="hljs-title function_">send</span>(data, { <span class="hljs-attr">binary</span>: isBinary });
+      }
+    });
+  });
+});</code></pre></div>
+<h3 id="round-trip-time">Round-trip time</h3>
+<div class="joplin-editable"><pre class="joplin-source" data-joplin-language="js" data-joplin-source-open="```js&#10;" data-joplin-source-close="&#10;```">import WebSocket from 'ws';
+
+const ws = new WebSocket('wss://websocket-echo.com/');
+
+ws.on('error', console.error);
+
+ws.on('open', function open() {
+  console.log('connected');
+  ws.send(Date.now());
+});
+
+ws.on('close', function close() {
+  console.log('disconnected');
+});
+
+ws.on('message', function message(data) {
+  console.log(`Round-trip time: ${Date.now() - data} ms`);
+
+  setTimeout(function timeout() {
+    ws.send(Date.now());
+  }, 500);
+});</pre><pre class="hljs"><code><span class="hljs-keyword">import</span> <span class="hljs-title class_">WebSocket</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;ws&#x27;</span>;
+
+<span class="hljs-keyword">const</span> ws = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebSocket</span>(<span class="hljs-string">&#x27;wss://websocket-echo.com/&#x27;</span>);
+
+ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;error&#x27;</span>, <span class="hljs-variable language_">console</span>.<span class="hljs-property">error</span>);
+
+ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;open&#x27;</span>, <span class="hljs-keyword">function</span> <span class="hljs-title function_">open</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;connected&#x27;</span>);
+  ws.<span class="hljs-title function_">send</span>(<span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>());
+});
+
+ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;close&#x27;</span>, <span class="hljs-keyword">function</span> <span class="hljs-title function_">close</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;disconnected&#x27;</span>);
+});
+
+ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;message&#x27;</span>, <span class="hljs-keyword">function</span> <span class="hljs-title function_">message</span>(<span class="hljs-params">data</span>) {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Round-trip time: <span class="hljs-subst">${<span class="hljs-built_in">Date</span>.now() - data}</span> ms`</span>);
+
+  <span class="hljs-built_in">setTimeout</span>(<span class="hljs-keyword">function</span> <span class="hljs-title function_">timeout</span>(<span class="hljs-params"></span>) {
+    ws.<span class="hljs-title function_">send</span>(<span class="hljs-title class_">Date</span>.<span class="hljs-title function_">now</span>());
+  }, <span class="hljs-number">500</span>);
+});</code></pre></div>
+<h3 id="use-the-nodejs-streams-api">Use the Node.js streams API</h3>
+<div class="joplin-editable"><pre class="joplin-source" data-joplin-language="js" data-joplin-source-open="```js&#10;" data-joplin-source-close="&#10;```">import WebSocket, { createWebSocketStream } from 'ws';
+
+const ws = new WebSocket('wss://websocket-echo.com/');
+
+const duplex = createWebSocketStream(ws, { encoding: 'utf8' });
+
+duplex.on('error', console.error);
+
+duplex.pipe(process.stdout);
+process.stdin.pipe(duplex);</pre><pre class="hljs"><code><span class="hljs-keyword">import</span> <span class="hljs-title class_">WebSocket</span>, { createWebSocketStream } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;ws&#x27;</span>;
+
+<span class="hljs-keyword">const</span> ws = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebSocket</span>(<span class="hljs-string">&#x27;wss://websocket-echo.com/&#x27;</span>);
+
+<span class="hljs-keyword">const</span> duplex = <span class="hljs-title function_">createWebSocketStream</span>(ws, { <span class="hljs-attr">encoding</span>: <span class="hljs-string">&#x27;utf8&#x27;</span> });
+
+duplex.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;error&#x27;</span>, <span class="hljs-variable language_">console</span>.<span class="hljs-property">error</span>);
+
+duplex.<span class="hljs-title function_">pipe</span>(process.<span class="hljs-property">stdout</span>);
+process.<span class="hljs-property">stdin</span>.<span class="hljs-title function_">pipe</span>(duplex);</code></pre></div>
+<h3 id="other-examples">Other examples</h3>
+<p>For a full example with a browser client communicating with a ws server, see the<br>
+examples folder.</p>
+<p>Otherwise, see the test cases.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="how-to-get-the-ip-address-of-the-client">How to get the IP address of the client?</h3>
+<p>The remote IP address can be obtained from the raw socket.</p>
+<div class="joplin-editable"><pre class="joplin-source" data-joplin-language="js" data-joplin-source-open="```js&#10;" data-joplin-source-close="&#10;```">import { WebSocketServer } from 'ws';
+
+const wss = new WebSocketServer({ port: 8080 });
+
+wss.on('connection', function connection(ws, req) {
+  const ip = req.socket.remoteAddress;
+
+  ws.on('error', console.error);
+});</pre><pre class="hljs"><code><span class="hljs-keyword">import</span> { <span class="hljs-title class_">WebSocketServer</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;ws&#x27;</span>;
+
+<span class="hljs-keyword">const</span> wss = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebSocketServer</span>({ <span class="hljs-attr">port</span>: <span class="hljs-number">8080</span> });
+
+wss.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;connection&#x27;</span>, <span class="hljs-keyword">function</span> <span class="hljs-title function_">connection</span>(<span class="hljs-params">ws, req</span>) {
+  <span class="hljs-keyword">const</span> ip = req.<span class="hljs-property">socket</span>.<span class="hljs-property">remoteAddress</span>;
+
+  ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;error&#x27;</span>, <span class="hljs-variable language_">console</span>.<span class="hljs-property">error</span>);
+});</code></pre></div>
+<p>When the server runs behind a proxy like NGINX, the de-facto standard is to use<br>
+the <code class="inline-code">X-Forwarded-For</code> header.</p>
+<div class="joplin-editable"><pre class="joplin-source" data-joplin-language="js" data-joplin-source-open="```js&#10;" data-joplin-source-close="&#10;```">wss.on('connection', function connection(ws, req) {
+  const ip = req.headers['x-forwarded-for'].split(',')[0].trim();
+
+  ws.on('error', console.error);
+});</pre><pre class="hljs"><code>wss.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;connection&#x27;</span>, <span class="hljs-keyword">function</span> <span class="hljs-title function_">connection</span>(<span class="hljs-params">ws, req</span>) {
+  <span class="hljs-keyword">const</span> ip = req.<span class="hljs-property">headers</span>[<span class="hljs-string">&#x27;x-forwarded-for&#x27;</span>].<span class="hljs-title function_">split</span>(<span class="hljs-string">&#x27;,&#x27;</span>)[<span class="hljs-number">0</span>].<span class="hljs-title function_">trim</span>();
+
+  ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;error&#x27;</span>, <span class="hljs-variable language_">console</span>.<span class="hljs-property">error</span>);
+});</code></pre></div>
+<h3 id="how-to-detect-and-close-broken-connections">How to detect and close broken connections?</h3>
+<p>Sometimes, the link between the server and the client can be interrupted in a<br>
+way that keeps both the server and the client unaware of the broken state of the<br>
+connection (e.g. when pulling the cord).</p>
+<p>In these cases, ping messages can be used as a means to verify that the remote<br>
+endpoint is still responsive.</p>
+<div class="joplin-editable"><pre class="joplin-source" data-joplin-language="js" data-joplin-source-open="```js&#10;" data-joplin-source-close="&#10;```">import { WebSocketServer } from 'ws';
+
+function heartbeat() {
+  this.isAlive = true;
+}
+
+const wss = new WebSocketServer({ port: 8080 });
+
+wss.on('connection', function connection(ws) {
+  ws.isAlive = true;
+  ws.on('error', console.error);
+  ws.on('pong', heartbeat);
+});
+
+const interval = setInterval(function ping() {
+  wss.clients.forEach(function each(ws) {
+    if (ws.isAlive === false) return ws.terminate();
+
+    ws.isAlive = false;
+    ws.ping();
+  });
+}, 30000);
+
+wss.on('close', function close() {
+  clearInterval(interval);
+});</pre><pre class="hljs"><code><span class="hljs-keyword">import</span> { <span class="hljs-title class_">WebSocketServer</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;ws&#x27;</span>;
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">heartbeat</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-variable language_">this</span>.<span class="hljs-property">isAlive</span> = <span class="hljs-literal">true</span>;
+}
+
+<span class="hljs-keyword">const</span> wss = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebSocketServer</span>({ <span class="hljs-attr">port</span>: <span class="hljs-number">8080</span> });
+
+wss.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;connection&#x27;</span>, <span class="hljs-keyword">function</span> <span class="hljs-title function_">connection</span>(<span class="hljs-params">ws</span>) {
+  ws.<span class="hljs-property">isAlive</span> = <span class="hljs-literal">true</span>;
+  ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;error&#x27;</span>, <span class="hljs-variable language_">console</span>.<span class="hljs-property">error</span>);
+  ws.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;pong&#x27;</span>, heartbeat);
+});
+
+<span class="hljs-keyword">const</span> interval = <span class="hljs-built_in">setInterval</span>(<span class="hljs-keyword">function</span> <span class="hljs-title function_">ping</span>(<span class="hljs-params"></span>) {
+  wss.<span class="hljs-property">clients</span>.<span class="hljs-title function_">forEach</span>(<span class="hljs-keyword">function</span> <span class="hljs-title function_">each</span>(<span class="hljs-params">ws</span>) {
+    <span class="hljs-keyword">if</span> (ws.<span class="hljs-property">isAlive</span> === <span class="hljs-literal">false</span>) <span class="hljs-keyword">return</span> ws.<span class="hljs-title function_">terminate</span>();
+
+    ws.<span class="hljs-property">isAlive</span> = <span class="hljs-literal">false</span>;
+    ws.<span class="hljs-title function_">ping</span>();
+  });
+}, <span class="hljs-number">30000</span>);
+
+wss.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;close&#x27;</span>, <span class="hljs-keyword">function</span> <span class="hljs-title function_">close</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-built_in">clearInterval</span>(interval);
+});</code></pre></div>
+<p>Pong messages are automatically sent in response to ping messages as required by<br>
+the spec.</p>
+<p>Just like the server example above, your clients might as well lose connection<br>
+without knowing it. You might want to add a ping listener on your clients to<br>
+prevent that. A simple implementation would be:</p>
+<div class="joplin-editable"><pre class="joplin-source" data-joplin-language="js" data-joplin-source-open="```js&#10;" data-joplin-source-close="&#10;```">import WebSocket from 'ws';
+
+function heartbeat() {
+  clearTimeout(this.pingTimeout);
+
+  // Use `WebSocket#terminate()`, which immediately destroys the connection,
+  // instead of `WebSocket#close()`, which waits for the close timer.
+  // Delay should be equal to the interval at which your server
+  // sends out pings plus a conservative assumption of the latency.
+  this.pingTimeout = setTimeout(() =&gt; {
+    this.terminate();
+  }, 30000 + 1000);
+}
+
+const client = new WebSocket('wss://websocket-echo.com/');
+
+client.on('error', console.error);
+client.on('open', heartbeat);
+client.on('ping', heartbeat);
+client.on('close', function clear() {
+  clearTimeout(this.pingTimeout);
+});</pre><pre class="hljs"><code><span class="hljs-keyword">import</span> <span class="hljs-title class_">WebSocket</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;ws&#x27;</span>;
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">heartbeat</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-built_in">clearTimeout</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">pingTimeout</span>);
+
+  <span class="hljs-comment">// Use `WebSocket#terminate()`, which immediately destroys the connection,</span>
+  <span class="hljs-comment">// instead of `WebSocket#close()`, which waits for the close timer.</span>
+  <span class="hljs-comment">// Delay should be equal to the interval at which your server</span>
+  <span class="hljs-comment">// sends out pings plus a conservative assumption of the latency.</span>
+  <span class="hljs-variable language_">this</span>.<span class="hljs-property">pingTimeout</span> = <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">terminate</span>();
+  }, <span class="hljs-number">30000</span> + <span class="hljs-number">1000</span>);
+}
+
+<span class="hljs-keyword">const</span> client = <span class="hljs-keyword">new</span> <span class="hljs-title class_">WebSocket</span>(<span class="hljs-string">&#x27;wss://websocket-echo.com/&#x27;</span>);
+
+client.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;error&#x27;</span>, <span class="hljs-variable language_">console</span>.<span class="hljs-property">error</span>);
+client.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;open&#x27;</span>, heartbeat);
+client.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;ping&#x27;</span>, heartbeat);
+client.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#x27;close&#x27;</span>, <span class="hljs-keyword">function</span> <span class="hljs-title function_">clear</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-built_in">clearTimeout</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">pingTimeout</span>);
+});</code></pre></div>
+<h3 id="how-to-connect-via-a-proxy">How to connect via a proxy?</h3>
+<p>Use a custom <code class="inline-code">http.Agent</code> implementation like <a data-from-md title='https://github.com/TooTallNate/node-https-proxy-agent' href='https://github.com/TooTallNate/node-https-proxy-agent'>https-proxy-agent</a> or<br>
+<a data-from-md title='https://github.com/TooTallNate/node-socks-proxy-agent' href='https://github.com/TooTallNate/node-socks-proxy-agent'>socks-proxy-agent</a>.</p>
+<h2 id="changelog">Changelog</h2>
+<p>We're using the GitHub <a data-from-md title='https://github.com/websockets/ws/releases' href='https://github.com/websockets/ws/releases'>releases</a> for changelog entries.</p>
+<h2 id="license">License</h2>
+<p><a data-from-md title='LICENSE' href='LICENSE'>MIT</a></p>
+</div></div>
+					</body>
+				</html>
+			

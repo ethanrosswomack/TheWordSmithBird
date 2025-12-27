@@ -1,18 +1,23 @@
-# This .gitignore is appropriate for repositories deployed to GitHub Pages and using
-# a Gemfile as specified at https://github.com/github/pages-gem#conventional
+# Ignore secrets only (everything else should be tracked).
 
-# Basic Jekyll gitignores (synchronize to Jekyll.gitignore)
-_site/
-.sass-cache/
-.jekyll-cache/
-.jekyll-metadata
+# Env files
+.env
+.env.*
 
-# Additional Ruby/bundler ignore for when you run: bundle install
-/vendor
+# Common secret key/cert containers
+*.key
+*.pem
+*.p12
+*.pfx
 
-# Specific ignore for GitHub Pages
-# GitHub Pages will always use its own deployed version of pages-gem 
-# This means GitHub Pages will NOT use your Gemfile.lock and therefore it is
-# counterproductive to check this file into the repository.
-# Details at https://github.com/github/pages-gem/issues/768
-Gemfile.lock
+# SSH keys
+id_rsa
+id_rsa.pub
+id_ed25519
+id_ed25519.pub
+
+# Generic secrets files
+secrets
+secrets.*
+**/secrets
+**/secrets.*
