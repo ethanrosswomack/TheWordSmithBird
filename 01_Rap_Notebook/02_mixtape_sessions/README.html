@@ -554,7 +554,7 @@ as masking and unmasking the data payload of the WebSocket frames. Prebuilt<br>
 binaries are available for the most popular platforms, so you don't necessarily<br>
 need to have a C++ compiler installed on your machine.</p>
 <p>To force ws to not use bufferutil, use the<br>
-<a data-from-md title='./doc/ws.md#ws_no_buffer_util' href='./doc/ws.md#ws_no_buffer_util'><code class="inline-code">WS_NO_BUFFER_UTIL</code></a> environment variable. This<br>
+<code class="inline-code">WS_NO_BUFFER_UTIL</code> environment variable. This<br>
 can be useful to enhance security in systems where a user can put a package in<br>
 the package search path of an application of another user, due to how the<br>
 Node.js resolver algorithm works.</p>
@@ -564,9 +564,9 @@ supports the <a data-from-md title='https://github.com/websockets/utf-8-validate
 <div class="joplin-editable"><pre class="joplin-source" data-joplin-language="" data-joplin-source-open="```&#10;" data-joplin-source-close="&#10;```">npm install --save-optional utf-8-validate</pre><pre class="hljs"><code>npm install --<span class="hljs-keyword">save</span>-<span class="hljs-keyword">optional</span> utf-<span class="hljs-number">8</span>-validate</code></pre></div>
 <p>This contains a binary polyfill for <a data-from-md title='https://nodejs.org/api/buffer.html#bufferisutf8input' href='https://nodejs.org/api/buffer.html#bufferisutf8input'><code class="inline-code">buffer.isUtf8()</code></a>.</p>
 <p>To force ws not to use utf-8-validate, use the<br>
-<a data-from-md title='./doc/ws.md#ws_no_utf_8_validate' href='./doc/ws.md#ws_no_utf_8_validate'><code class="inline-code">WS_NO_UTF_8_VALIDATE</code></a> environment variable.</p>
+<code class="inline-code">WS_NO_UTF_8_VALIDATE</code> environment variable.</p>
 <h2 id="api-docs">API docs</h2>
-<p>See <a data-from-md title='./doc/ws.md' href='./doc/ws.md'><code class="inline-code">/doc/ws.md</code></a> for Node.js-like documentation of ws classes and<br>
+<p>See <code class="inline-code">/doc/ws.md</code> for Node.js-like documentation of ws classes and<br>
 utility functions.</p>
 <h2 id="websocket-compression">WebSocket compression</h2>
 <p>ws supports the <a data-from-md title='https://tools.ietf.org/html/rfc7692' href='https://tools.ietf.org/html/rfc7692'>permessage-deflate extension</a> which enables<br>
@@ -584,7 +584,7 @@ acceptable performance and memory usage.</p>
 <p>Tuning of permessage-deflate can be done via the options defined below. You can<br>
 also use <code class="inline-code">zlibDeflateOptions</code> and <code class="inline-code">zlibInflateOptions</code>, which is passed directly<br>
 into the creation of <a data-from-md title='https://nodejs.org/api/zlib.html#zlib_zlib_createdeflateraw_options' href='https://nodejs.org/api/zlib.html#zlib_zlib_createdeflateraw_options'>raw deflate/inflate streams</a>.</p>
-<p>See <a data-from-md title='./doc/ws.md#new-websocketserveroptions-callback' href='./doc/ws.md#new-websocketserveroptions-callback'>the docs</a> for more options.</p>
+<p>See the docs for more options.</p>
 <div class="joplin-editable"><pre class="joplin-source" data-joplin-language="js" data-joplin-source-open="```js&#10;" data-joplin-source-close="&#10;```">import WebSocket, { WebSocketServer } from 'ws';
 
 const wss = new WebSocketServer({
@@ -917,7 +917,7 @@ server.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#
 });
 
 server.<span class="hljs-title function_">listen</span>(<span class="hljs-number">8080</span>);</code></pre></div>
-<p>Also see the provided <a data-from-md title='./examples/express-session-parse' href='./examples/express-session-parse'>example</a> using <code class="inline-code">express-session</code>.</p>
+<p>Also see the provided example using <code class="inline-code">express-session</code>.</p>
 <h3 id="server-broadcast">Server broadcast</h3>
 <p>A client WebSocket broadcasting to all connected WebSocket clients, including<br>
 itself.</p>
@@ -1191,7 +1191,7 @@ client.<span class="hljs-title function_">on</span>(<span class="hljs-string">&#
 <h2 id="changelog">Changelog</h2>
 <p>We're using the GitHub <a data-from-md title='https://github.com/websockets/ws/releases' href='https://github.com/websockets/ws/releases'>releases</a> for changelog entries.</p>
 <h2 id="license">License</h2>
-<p><a data-from-md title='LICENSE' href='LICENSE'>MIT</a></p>
+<p>MIT</p>
 </div></div>
 					</body>
 				</html>
